@@ -1,15 +1,9 @@
 import { useState, useEffect } from 'react'
-import Head from 'next/head'
-import { useRouter } from "next/router"
 
 import BottomMenuBar from "../components/BottomMenuBar"
-import animapuApi from "../apis/AnimapuApi"
 import MangaCard from "../components/MangaCard"
 
-var onApiCall = false
 export default function Home() {
-  let router = useRouter()
-
   const [mangas, setMangas] = useState([
     {id: "dummy-1", shimmer: true},
     {id: "dummy-2", shimmer: true},
