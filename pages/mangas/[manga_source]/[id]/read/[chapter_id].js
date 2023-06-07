@@ -231,6 +231,10 @@ export default function ReadManga(props) {
         </div>
       </div>
 
+      <p className="text-center"><Link href={`${typeof(window) !== "undefined" ? window.location.href : ""}`.replace("/read/", "/read_beta/")}>
+        <a target="" className="hover:text-[#3db3f2]"><b>One page mode (beta)</b></a>
+      </Link></p>
+
       <BottomMenuBar isPaginateNavOn={true} isRead={true} manga={manga} chapter_id={chapter.id} />
     </div>
   )
