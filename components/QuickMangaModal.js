@@ -106,30 +106,43 @@ export default function QuickMangaModal(props) {
     if (followed) {
       localStorage.setItem(listKey, JSON.stringify(libraryArray))
       localStorage.removeItem(detailKey)
-      setFollowed(isInLibrary())
-      return
+    } else {
+      var tempManga = manga
+      libraryArray.unshift(tempManga)
+
+      localStorage.setItem(listKey, JSON.stringify(libraryArray))
+      localStorage.setItem(detailKey, JSON.stringify(tempManga))
     }
-
-    var tempManga = manga
-    libraryArray.unshift(tempManga)
-
-    localStorage.setItem(listKey, JSON.stringify(libraryArray))
-    localStorage.setItem(detailKey, JSON.stringify(tempManga))
     setFollowed(isInLibrary())
+
 
     // API CALL
     try {
-      const response = await animapuApi.PostFollowManga(manga)
-      const body = await response.json()
-      if (response.status !== 200) {
-        console.log(`${body.error.error_code} || ${body.error.message}`)
-        return
+      var callParams = {source: manga.source, source_id: manga.source_id}
+      if (followed) {
+        const response = await animapuApi.PostRemoveMangaFromLibrary(callParams)
+        const body = await response.json()
+        if (response.status !== 200) {
+          toast.error(`${body.error.error_code} || ${body.error.message}`)
+          return
+        }
+      } else {
+        const response = await animapuApi.PostAddMangaToLibrary(callParams)
+        const body = await response.json()
+        if (response.status !== 200) {
+          toast.error(`${body.error.error_code} || ${body.error.message}`)
+          return
+        }
       }
     } catch (e) {
-      console.log(e.message)
+      toast.error(`Error: ${e}`)
     }
 
-    toast.info("Manga ini udah masuk library kamu!")
+    if (followed) {
+      toast.info("Manga ini udah dihapus dari library kamu!")
+    } else {
+      toast.info("Manga ini udah disimpen ke library kamu!")
+    }
   }
 
   async function handleUpvote() {
@@ -286,7 +299,7 @@ export default function QuickMangaModal(props) {
                       <hr/>
                       {
                         manga.description ?
-                        <p className="text-xs text-[#7a858f] text-justify max-h-32 overflow-hidden overflow-y-scroll text-gray-500 mt-1">
+                        <p className="text-xs text-[#7a858f] text-justify max-h-32 overflow-hidden overflow-y-scroll  mt-1">
                           {manga.description}
                         </p>
                         :
