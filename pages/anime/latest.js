@@ -19,7 +19,7 @@ import AnimeCardBar from '@/components/AnimeCardBar'
 
 var page = 1
 var onApiCall = false
-export default function AnimeSourceHome({discoveryBar}) {
+export default function AnimeLatest({discoveryBar}) {
   const params = useParams()
   const searchParams = useSearchParams()
   const router = useRouter()
